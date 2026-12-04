@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Estedad:wght@400..900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- شکل‌های مشترک برای نمادهای خطی و وضعیت‌های هوا -->
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5 8 14 8 14s8-9 8-14a8 8 0 0 0-8-8Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-14 4h1m4 0h1m4 0h1M7 17h1m4 0h1"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M5 16h6a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Zm3-6v9m6-11h2m-2 4h2"/><circle cx="12" cy="18" r="1"/></symbol>
+    <symbol id="cloud" viewBox="0 0 64 34"><path d="M13 34a13 13 0 0 1-2-26 13 13 0 0 1 23-2 11 11 0 0 1 18 5 11.6 11.6 0 0 1 0 23Z"/></symbol>
+    <symbol id="w-clear" viewBox="0 0 64 48"><circle class="icon-sun" cx="32" cy="24" r="19"/></symbol>
+    <symbol id="w-moon" viewBox="0 0 64 48"><path class="icon-moon" d="M37 5a20 20 0 1 0 18 27A20 20 0 0 1 37 5Z"/></symbol>
+    <symbol id="w-partly" viewBox="0 0 64 48"><circle class="icon-sun" cx="44" cy="18" r="15"/><use class="icon-cloud" href="#cloud" x="4" y="16" width="49" height="28"/></symbol>
+    <symbol id="w-partly-night" viewBox="0 0 64 48"><path class="icon-moon" d="M47 3a15 15 0 1 0 13 22A15 15 0 0 1 47 3Z"/><use class="icon-cloud" href="#cloud" x="4" y="16" width="49" height="28"/></symbol>
+    <symbol id="w-cloudy" viewBox="0 0 64 48"><use class="icon-cloud" href="#cloud" x="5" y="7" width="54" height="32"/></symbol>
+    <symbol id="w-fog" viewBox="0 0 64 48"><path class="icon-lines" d="M16 13h34M6 22h45M13 31h45M21 40h22"/></symbol>
+    <symbol id="w-drizzle" viewBox="0 0 64 48"><use class="icon-cloud" href="#cloud" x="5" y="3" width="54" height="29"/><path class="icon-lines" d="m21 38-1 3m13-3-1 3m13-3-1 3"/></symbol>
+    <symbol id="w-rain" viewBox="0 0 64 48"><use class="icon-cloud" href="#cloud" x="5" y="2" width="54" height="27"/><path class="icon-lines" d="m22 34-5 9m17-9-5 9m17-9-5 9"/></symbol>
+    <symbol id="w-snow" viewBox="0 0 64 48"><use class="icon-cloud" href="#cloud" x="5" y="2" width="54" height="27"/><path class="icon-lines" d="M19 36v7m-3.5-3.5h7m10-6v7m-3.5-3.5h7m10-1v7m-3.5-3.5h7"/></symbol>
+    <symbol id="w-storm" viewBox="0 0 64 48"><use class="icon-cloud" href="#cloud" x="5" y="2" width="54" height="27"/><path class="icon-sun" d="m33 23-10 15h9l-3 10 14-17h-10l5-8Z"/></symbol>
+    <symbol id="w-unknown" viewBox="0 0 64 48"><circle class="icon-lines" cx="32" cy="24" r="18"/><path class="icon-lines" d="M27 18a5 5 0 1 1 7 5c-2 1-2 2-2 4m0 7h.1"/></symbol>
+  </svg>
+
+  <svg class="page-hills" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="page-hill-light" d="M0 17c80 15 80 153 240 193H0Z"/>
+    <path class="page-hill-warm" d="M1440 50c-74 5-78 102-246 160h246Z"/>
+    <path class="page-hill-dark" d="M0 123c109-34 154 33 263 87H0Zm1440 32c-79-9-153 23-229 55h229Z"/>
+  </svg>
+
+  <main>
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 124 55" aria-hidden="true">
+          <path class="brand-orb" d="M24 49a38 38 0 0 1 76 0Z"/>
+          <path class="brand-shadow" d="M67 49a32 32 0 0 1 57-21v21Z"/>
+          <path class="brand-horizon" d="M0 49h124"/>
+        </svg>
+        <div><h1>هوای شهر من</h1><p>وضعیت هوا و پیش‌بینی هفت‌روزه</p></div>
+      </div>
+      <div id="unit" class="units" role="group" aria-label="واحد دما" dir="ltr">
+        <button type="button" data-unit="F" aria-label="فارنهایت" aria-pressed="false">°F</button>
+        <button type="button" data-unit="C" aria-label="سلسیوس" aria-pressed="true">°C</button>
+      </div>
+    </header>
+
+    <form id="search" role="search">
+      <label class="sr-only" for="city">نام شهر</label>
+      <input id="city" type="search" autocomplete="off" placeholder="نام شهر را وارد کنید…">
+      <button id="submit" type="submit" aria-label="جست‌وجوی شهر">
+        <svg class="line-icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <section id="history" class="history" hidden aria-labelledby="history-title">
+      <h2 id="history-title">شهرهای اخیر:</h2>
+      <div id="recent" class="recent"></div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <ul id="results" class="results" aria-label="نتایج جست‌وجو" hidden></ul>
+
+    <div id="empty" class="empty">
+      <svg viewBox="0 0 240 112" aria-hidden="true">
+        <circle class="brand-orb" cx="117" cy="50" r="37"/>
+        <path class="page-hill-light" d="M0 108c55-43 92-58 126-34s77 31 114 34v4H0Z"/>
+        <path class="page-hill-dark" d="M0 101c40-10 55 11 113 11H0Zm240-19c-46-10-60 12-110 30h110Z"/>
+        <use class="scene-cloud" href="#cloud" x="131" y="35" width="62" height="33"/>
+      </svg>
+      <p>برای مشاهدهٔ وضعیت هوا، نام شهر را وارد کنید.</p>
+    </div>
+
+    <section id="weather" hidden aria-labelledby="place">
+      <div id="current" class="current">
+        <div class="hero">
+          <div class="conditions">
+            <h2 class="place"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><span id="place"></span></h2>
+            <div class="reading">
+              <strong id="temperature" dir="ltr"><span id="temperature-value"></span><span id="temperature-unit"></span></strong>
+              <div class="condition-row"><span id="icon" aria-hidden="true"></span><p id="condition"></p></div>
+            </div>
+          </div>
+          <div class="illustration" aria-hidden="true">
+            <svg class="landscape day-scene" viewBox="0 0 1280 310" preserveAspectRatio="xMinYMax slice">
+              <circle class="land-sun" cx="252" cy="151" r="112"/>
+              <g class="fair-clouds scene-cloud">
+                <path d="M284 131a51 51 0 0 1 53-30 70 70 0 0 1 111 2 45 45 0 0 1 49 28Z"/>
+                <path d="M96 195a49 49 0 0 1 69-22 35 35 0 0 1 45 22Z"/>
+              </g>
+              <g class="overcast scene-cloud">
+                <path d="M77 98c13-23 42-35 77-31 31-37 113-34 143 1 35-5 71 8 91 30Z"/>
+                <path d="M290 146c21-27 56-38 91-35 24-23 83-23 111 0 44-7 80 8 100 35Z"/>
+              </g>
+              <path class="hill-back" d="M0 235c100 25 218 35 335-20 62-29 82 8 125 21 129 42 207-66 390-44 155 43 290 80 430 84v34H0Z"/>
+              <path class="hill-dark" d="M0 182c75-48 103 3 170 44 82 51 158 51 207 84H0Z"/>
+              <path class="hill-mid" d="M0 250c141-35 155 45 305 60H0Z"/>
+              <path class="hill-front" d="M83 310c106-100 204-39 391-87 162-42 207-54 376 20 154 66 302-14 430 57v10Z"/>
+            </svg>
+            <svg class="landscape night-scene" viewBox="0 0 1280 310" preserveAspectRatio="xMinYMax slice">
+              <path class="land-moon" d="M275 41a68 68 0 1 0 60 105 68 68 0 0 1-60-105Z"/>
+              <g class="stars">
+                <path d="m92 49 2 3 3 1-3 1-2 3-1-3-3-1 3-1Zm369 30 2 3 3 1-3 1-2 3-1-3-3-1 3-1Zm127-27 2 3 3 1-3 1-2 3-1-3-3-1 3-1Zm92 43 2 3 3 1-3 1-2 3-1-3-3-1 3-1Z"/>
+                <circle cx="147" cy="115" r="1.7"/><circle cx="502" cy="104" r="1.5"/><circle cx="531" cy="57" r="1.7"/><circle cx="751" cy="72" r="1.5"/>
+              </g>
+              <g class="fair-clouds scene-cloud">
+                <path d="M310 148c14-22 35-27 54-27 13-38 68-43 92-5 29-4 49 11 58 32Z"/>
+                <path d="M613 146c30-13 57-18 83-17 13-14 48-15 69-1 37-1 61 5 85 18Z"/>
+              </g>
+              <g class="overcast scene-cloud">
+                <path d="M85 106c19-32 58-43 93-36 37-38 115-27 139 5 40-6 81 9 95 31Z"/>
+                <path d="M362 147c27-25 66-37 95-32 31-23 84-17 105 6 43-7 82 3 107 26Z"/>
+              </g>
+              <path class="hill-back" d="M0 146c107-43 130 40 242 56 105 15 149-56 250-19 122 44 200 59 358 38 163-22 319 7 430 40v49H0Z"/>
+              <path class="hill-dark" d="M0 219c159-12 209 18 321 31 152 17 197-22 289-7 84 14 148 28 240 23 162-10 298 28 430 12v32H0Z"/>
+              <path class="trees" d="M73 221c-4-14 4-36 10-62 6 27 13 52 9 65Zm41 6c-4-10 1-29 7-47 4 21 11 38 7 48Z"/>
+              <g class="cottage">
+                <path class="house" d="M170 220h108v55H170Z"/><path class="roof" d="m155 222 69-35 71 35Z"/>
+                <path class="windows" d="M192 232h10v13h-10Zm13 0h10v13h-10Zm37 0h10v13h-10Zm13 0h10v13h-10Z"/>
+              </g>
+              <path class="hill-front" d="M0 288c169-77 250 8 445-27s274 22 405 12c190-15 272 25 430 17v20H0Z"/>
+            </svg>
+            <svg class="weather-effects" viewBox="0 0 1280 310" preserveAspectRatio="xMinYMax slice">
+              <g class="effect-fog"><path d="M80 130h420M123 160h463M65 190h401M200 220h385"/></g>
+              <g class="effect-drizzle"><path d="m183 130-3 8m93 21-3 8m62-35-3 8m130 34-3 8m83-24-3 8m-306 32-3 8m152-23-3 8"/></g>
+              <g class="effect-rain"><path d="m163 129-11 24m88-19-11 24m91-21-11 24m92-25-11 24m100-15-11 24m83-7-11 24m-362-3-11 24m115-18-11 24m94-25-11 24m100-15-11 24m90-15-11 24"/></g>
+              <g class="effect-snow"><path d="M162 132v18m-9-9h18m87 21v18m-9-9h18m73-32v18m-9-9h18m88 36v18m-9-9h18m67-43v18m-9-9h18m75 34v18m-9-9h18"/></g>
+              <g class="effect-storm"><path d="m337 125-40 57h35l-19 59 61-82h-36l18-34Z"/></g>
+            </svg>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div><dt><svg class="line-icon" aria-hidden="true"><use href="#i-thermometer"/></svg>دمای احساسی</dt><dd id="feels" dir="ltr"></dd></div>
+          <div><dt><svg class="line-icon" aria-hidden="true"><use href="#i-drop"/></svg>رطوبت</dt><dd id="humidity"></dd></div>
+          <div><dt><svg class="line-icon" aria-hidden="true"><use href="#i-wind"/></svg>سرعت باد</dt><dd id="wind"></dd></div>
+        </dl>
+      </div>
+
+      <p id="cache-status" class="cache-status" role="status" aria-live="polite" hidden>
+        <strong id="stale-label" hidden>داده قدیمی</strong> <span id="cache-detail"></span>
+      </p>
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <h2 id="forecast-title"><svg class="line-icon" aria-hidden="true"><use href="#i-calendar"/></svg>پیش‌بینی هفت‌روزه</h2>
+        <div id="forecast" class="forecast"></div>
+      </section>
+    </section>
+
+    <footer>داده‌های هواشناسی از <a href="https://open-meteo.com/" hreflang="en">اوپن‌متئو</a></footer>
+  </main>
+
+  <!-- ساختار یکسان هر روز، با چیدمان صریح کمینه در چپ و بیشینه در راست -->
+  <template id="day-template">
+    <article class="day">
+      <div class="day-top"><h3></h3><span class="day-symbol" role="img"></span></div>
+      <div class="day-data">
+        <div class="day-temperatures" dir="ltr">
+          <span class="day-low"><span class="sr-only">کمینه </span><bdi class="day-low-value" dir="ltr"></bdi></span>
+          <span class="day-divider" aria-hidden="true">/</span>
+          <strong class="day-high"><span class="sr-only">بیشینه </span><bdi class="day-high-value" dir="ltr"></bdi></strong>
+        </div>
+        <p class="day-rain"><svg class="line-icon" aria-hidden="true"><use href="#i-drop"/></svg><span class="sr-only">احتمال بارش </span><span class="day-rain-value"></span></p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
